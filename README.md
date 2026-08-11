@@ -1,5 +1,7 @@
 # NeuroAudio Lab
 
+![NeuroAudio Lab — laboratorio local de estímulos auditivos binaural, monaural e isocrónico](docs/banner.png)
+
 Laboratorio local en el navegador para generar y escuchar estímulos auditivos: binaural, monaural e isocrónico. Todo corre en tu máquina, sin servidores ni cuentas.
 
 Lo construí porque me interesa este tipo de exploración auditiva desde hace tiempo: entender qué hace el sonido a nivel físico, qué está respaldado por estudios y qué no. No es un producto de meditación ni de frecuencias “sagradas”. Es una herramienta honesta que quise compartir por convicción personal y por gusto.

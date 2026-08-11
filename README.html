@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeuroAudio Lab — Documentación</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <style>
+      :root {
+        --bg: #0a0e0c;
+        --panel: #0f1512;
+        --text: #dce8ec;
+        --muted: #8aa39a;
+        --accent: #3db8a0;
+        --accent-dim: #2a9680;
+        --line: rgba(61, 184, 160, 0.22);
+        --warn: #e8c060;
+        --danger: #e07070;
+        --mono: "IBM Plex Mono", "Consolas", monospace;
+        --sans: "Segoe UI", system-ui, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 1rem;
+        line-height: 1.65;
+      }
+
+      .wrap {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 4rem;
+      }
+
+      header {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 0.5rem;
+      }
+
+      h1 {
+        font-family: var(--mono);
+        font-size: clamp(1.6rem, 4vw, 2.1rem);
+        font-weight: 500;
+        margin: 0 0 0.75rem;
+        color: #39ff14;
+        text-shadow: 0 0 24px rgba(57, 255, 20, 0.15);
+      }
+
+      .lead {
+        font-size: 1.05rem;
+        color: var(--muted);
+        margin: 0;
+        max-width: 62ch;
+      }
+
+      h2 {
+        font-family: var(--mono);
+        font-size: 1.05rem;
+        font-weight: 500;
+        color: var(--accent);
+        margin: 2.25rem 0 0.75rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--line);
+      }
+
+      h2:first-of-type {
+        border-top: none;
+        margin-top: 0;
+        padding-top: 0;
+      }
+
+      h3 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin: 1.25rem 0 0.5rem;
+        color: var(--text);
+      }
+
+      p,
+      li {
+        color: #c5d2d8;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      a:hover {
+        color: #5aead0;
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 1rem 1.15rem;
+        margin: 1rem 0;
+      }
+
+      .panel--warn {
+        border-color: rgba(232, 192, 96, 0.35);
+        background: rgba(232, 192, 96, 0.06);
+      }
+
+      .panel--danger {
+        border-color: rgba(224, 112, 112, 0.35);
+        background: rgba(224, 112, 112, 0.06);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        margin: 0.75rem 0;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 0.55rem 0.65rem;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+
+      th {
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      code,
+      .formula {
+        font-family: var(--mono);
+        font-size: 0.88em;
+        background: rgba(0, 0, 0, 0.35);
+        padding: 0.12em 0.4em;
+        border-radius: 4px;
+        color: #a8e6d4;
+      }
+
+      .formula {
+        display: block;
+        padding: 0.65rem 0.85rem;
+        margin: 0.5rem 0;
+      }
+
+      ul {
+        padding-left: 1.2rem;
+      }
+
+      li {
+        margin-bottom: 0.35rem;
+      }
+
+      .tier {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        padding: 0.15rem 0.45rem;
+        border-radius: 4px;
+        border: 1px solid var(--line);
+        color: var(--accent);
+      }
+
+      .refs li {
+        margin-bottom: 0.85rem;
+      }
+
+      .refs cite {
+        display: block;
+        font-style: normal;
+        font-weight: 500;
+        color: var(--text);
+      }
+
+      .refs .contrib {
+        font-size: 0.88rem;
+        color: var(--muted);
+        margin-top: 0.15rem;
+      }
+
+      .back {
+        display: inline-block;
+        margin-bottom: 1rem;
+        font-family: var(--mono);
+        font-size: 0.85rem;
+      }
+
+      .lab-footer-doc {
+        margin-top: 2.5rem;
+        padding: 1.15rem 0 0.5rem;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+      }
+
+      .lab-footer-doc__text-neo {
+        font-family: var(--sans);
+        font-weight: 300;
+        letter-spacing: 0.03em;
+        color: #8aa0ab;
+        text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.82), -1px -1px 1px rgba(255, 255, 255, 0.055);
+      }
+
+      .lab-footer-doc__text-neo strong {
+        font-weight: 500;
+        color: #c5d2d8;
+      }
+
+      .lab-footer-doc__stack {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.65rem 0.85rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .lab-footer-doc__tech {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.42rem;
+        min-width: 4.6rem;
+      }
+
+      .lab-footer-doc__tech-icon {
+        display: grid;
+        place-items: center;
+        width: 2.2rem;
+        height: 2.2rem;
+        color: #6ec4b0;
+      }
+
+      .lab-footer-doc__tech-icon svg {
+        width: 1.35rem;
+        height: 1.35rem;
+      }
+
+      .lab-footer-doc__tech-name {
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .lab-footer-doc__credit {
+        text-align: center;
+      }
+
+      .lab-footer-doc__byline {
+        margin: 0;
+        font-size: 0.84rem;
+      }
+
+      .lab-footer-doc__meta {
+        margin: 0.3rem 0 0;
+        font-size: 0.74rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <a class="back" href="/">← Volver al lab</a>
+
+      <header>
+        <p class="eyebrow">Laboratorio local · DSP auditable</p>
+        <h1>NeuroAudio Lab</h1>
+        <p class="lead">
+          Generador de estímulos auditivos (binaural, monaural, isochronic) que corre
+          en tu navegador. Priorizamos reproducibilidad del sonido y honestidad sobre
+          la evidencia — no promesas de meditación, enfoque ni frecuencias «sagradas».
+        </p>
+      </header>
+
+      <section>
+        <h2>Qué queremos lograr</h2>
+        <p>
+          Construir un <strong>laboratorio casero y medible</strong> donde cualquier
+          persona pueda:
+        </p>
+        <ul>
+          <li>
+            Escuchar estímulos con parámetros alineados a la literatura experimental
+            (p. ej. carrier ~400 Hz, Δf 10 Hz binaural dicótico).
+          </li>
+          <li>
+            Ver en medidores y validación si L/R y Δf coinciden con lo configurado.
+          </li>
+          <li>
+            Entender qué está demostrado, qué es mixto y qué el software
+            <em>no</em> afirma.
+          </li>
+          <li>
+            Guardar configuraciones personales en el navegador — sin confundirlas con
+            protocolos de estudio validados.
+          </li>
+        </ul>
+        <p>
+          <strong>No intentamos</strong> demostrar que el audio «cura», «sincroniza
+          hemisferios» ni «pone el cerebro en alfa». Intentamos que el
+          <strong>estímulo físico</strong> sea correcto y trazable.
+        </p>
+      </section>
+
+      <section>
+        <h2>Tres capas de evidencia (no mezclar)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Capa</th>
+              <th>Qué es</th>
+              <th>Estado en ciencia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>A. Física del estímulo</strong></td>
+              <td>
+                Dos tonos en oídos distintos → percepto de beat a Δf; monaural =
+                interferencia en el aire; isochronic = AM/pulsos a f_beat.
+              </td>
+              <td>Sólido (Dove 1839; Oster 1973; psicoacústica clásica).</td>
+            </tr>
+            <tr>
+              <td><strong>B. Respuesta neural</strong></td>
+              <td>
+                FFR al carrier; ASSR a la tasa del beat/modulación (EEG/MEG bajo
+                condiciones controladas).
+              </td>
+              <td>Parcialmente documentado; depende de protocolo y equipamiento.</td>
+            </tr>
+            <tr>
+              <td><strong>C. Efecto psicológico</strong></td>
+              <td>
+                Relajación, atención, meditación, humor, productividad tras escuchar
+                beats.
+              </td>
+              <td>
+                <strong>Evidencia mixta / inconsistente</strong> (p. ej. revisión
+                sistemática Ingendoh et al., 2023).
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="panel">
+          <strong>Postura del lab:</strong> garantizamos intentar entregar la capa
+          <strong>A</strong> correctamente. Citamos <strong>B</strong> con referencias
+          en los presets recomendados. <strong>Nunca</strong> vendemos <strong>C</strong>
+          como hecho.
+        </div>
+      </section>
+
+      <section>
+        <h2>Cómo lo logramos (técnico)</h2>
+        <ul>
+          <li>
+            <strong>DSP en el navegador:</strong> osciladores seno, canales L/R reales,
+            modulación AM para isochronic, ruido rosa/marrón opcional, fades y
+            headroom (~−14 dBFS objetivo).
+          </li>
+          <li>
+            <strong>Binaural:</strong> fL = carrier, fR = carrier + Δf (auriculares
+            obligatorios; sin aislamiento L/R el estímulo se invalida por crosstalk).
+          </li>
+          <li>
+            <strong>Validación LIVE:</strong> medición de picos espectrales (Goertzel),
+            comprobación L≠R o L==R según modo, informe PASS/FAIL en consola.
+          </li>
+          <li>
+            <strong>Protocolos JSON:</strong> catálogo con duraciones, barridos y notas
+            de alcance; presets recomendados con ficha científica en la UI.
+          </li>
+          <li>
+            <strong>Sin backend:</strong> todo local; configuraciones guardadas solo en
+            <code>localStorage</code> de tu navegador.
+          </li>
+        </ul>
+        <p>
+          Stack: Vite · React · TypeScript · Web Audio API · render offline para
+          validación y sesiones cortas (≤2 min en Play sesión).
+        </p>
+      </section>
+
+      <section>
+        <h2>Presets recomendados y evidencia</h2>
+        <p>
+          Solo estos tres tienen ficha con referencias en la app. Los nombres «Alfa»,
+          «Theta», «Gamma» describen la <strong>banda EEG asociada al Δf</strong>, no
+          un estado mental garantizado.
+        </p>
+
+        <h3>
+          Alfa 10 Hz · binaural
+          <span class="tier">neural-response</span>
+        </h3>
+        <span class="formula">fL = 400 Hz · fR = 410 Hz · Δf = 10 Hz · auriculares</span>
+        <p><strong>Fundamentado:</strong></p>
+        <ul>
+          <li>Percepto binaural real (Oster, 1973).</li>
+          <li>
+            Carriers ~400–500 Hz y Δf &lt; ~30 Hz favorecen percepción del beat
+            (Licklider et al., 1950; Perrott &amp; Nelson, 1969).
+          </li>
+          <li>
+            FFR/ASSR bajo condiciones controladas con parámetros similares (Orozco Perez
+            et al., 2020).
+          </li>
+        </ul>
+        <p><strong>No afirma:</strong> «poner el cerebro en alfa», terapia, 432 Hz.</p>
+
+        <h3>
+          Theta 6 Hz · binaural
+          <span class="tier">stimulus-physics</span>
+        </h3>
+        <span class="formula">fL = 400 Hz · fR = 406 Hz · Δf = 6 Hz · auriculares</span>
+        <p><strong>Fundamentado:</strong> misma física binaural; 6 Hz en banda theta
+          (≈4–8 Hz); respuestas corticales documentadas a ilusiones binaurales en
+          literatura (Pratt et al., 2009).</p>
+        <p><strong>No afirma:</strong> meditación automática, creatividad, somnolencia
+          controlada — precaución práctica: puede adormecer; no usar al conducir.</p>
+
+        <h3>
+          Gamma 40 Hz · isochronic (ASSR)
+          <span class="tier">neural-response</span>
+        </h3>
+        <span class="formula">carrier 400 Hz · AM / gate a 40 Hz · L = R</span>
+        <p><strong>Fundamentado:</strong></p>
+        <ul>
+          <li>
+            40 Hz es tasa clásica para ASSR en EEG/MEG (literatura ASSR; Picton et al.;
+            Schwarz &amp; Taylor, 2005).
+          </li>
+          <li>
+            Δf = 40 Hz no se percibe bien como beat binaural dicótico (~≤30 Hz); por eso
+            usamos isochronic, no binaural 400/440.
+          </li>
+          <li>
+            Monaural/isochronic suelen elicitar ASSR más robusto que binaural en
+            comparaciones (Orozco Perez et al., 2020).
+          </li>
+        </ul>
+        <p><strong>No afirma:</strong> mejora cognitiva, tratamiento médico, «activar
+          gamma» como estado místico.</p>
+      </section>
+
+      <section>
+        <h2>Configuraciones personales (Guardar)</h2>
+        <div class="panel panel--warn">
+          <p style="margin: 0">
+            Si guardas carrier, Δf, modo o volumen a mano, eso es un
+            <strong>snapshot local</strong> tuyo. <strong>No hereda</strong> la ficha
+            científica de Alfa/Theta/Gamma. El motor genera el sonido con la misma
+            física, pero <strong>no hay estudios específicos</strong> que respalden
+            cada combinación arbitraria (p. ej. 399 Hz · Δf 1.1 · monaural) como
+            protocolo experimental publicado.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Qué rechazamos explícitamente</h2>
+        <ul>
+          <li>432 Hz, 528 Hz u otras «frecuencias sagradas» con claims curativos.</li>
+          <li>Resonancia Schumann (7.83 Hz) como magia aplicada a audio.</li>
+          <li>«Sincronización hemisférica» como promesa de producto.</li>
+          <li>Videos de YouTube o anécdotas como «prueba científica».</li>
+          <li>Dispositivo médico, diagnóstico o tratamiento.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Referencias principales</h2>
+        <ol class="refs">
+          <li>
+            <cite>
+              <a href="https://doi.org/10.1038/scientificamerican1073-94" target="_blank" rel="noreferrer">
+                Oster G. (1973). Auditory beats in the brain. Scientific American, 229(4), 94–102.
+              </a>
+            </cite>
+            <span class="contrib">Síntesis del fenómeno binaural y su interés neural.</span>
+          </li>
+          <li>
+            <cite>
+              Licklider J. C. R., Webster J. C., &amp; Hedlun J. M. (1950). On the frequency limits of binaural beats. JASA.
+            </cite>
+            <span class="contrib">Límites de percepción; carriers bajos favorecen el beat.</span>
+          </li>
+          <li>
+            <cite>
+              Perrott D. R. &amp; Nelson M. A. (1969). Limits for the detection of binaural beats. JASA.
+            </cite>
+            <span class="contrib">Umbrales de Δf; por encima de ~30 Hz suelen oírse dos tonos.</span>
+          </li>
+          <li>
+            <cite>
+              <a href="https://doi.org/10.1523/ENEURO.0232-19.2020" target="_blank" rel="noreferrer">
+                Orozco Perez H. R. et al. (2020). Binaural Beats through the Auditory Pathway… eNeuro, 7(2).
+              </a>
+            </cite>
+            <span class="contrib">FFR al carrier (~400 Hz) y ASSR al beat; binaural vs monaural; sin cambio de humor en ese protocolo.</span>
+          </li>
+          <li>
+            <cite>
+              <a href="https://doi.org/10.1371/journal.pone.0286023" target="_blank" rel="noreferrer">
+                Ingendoh R. M., Posny E. S., &amp; Heine A. (2023). Binaural beats to entrain the brain? PLOS ONE, 18(5), e0286023.
+              </a>
+            </cite>
+            <span class="contrib">Revisión sistemática: entrainment EEG inconsistente; alta heterogeneidad.</span>
+          </li>
+          <li>
+            <cite>
+              <a href="https://doi.org/10.1016/j.clinph.2009.06.014" target="_blank" rel="noreferrer">
+                Pratt H. et al. (2009). Cortical evoked potentials to an auditory illusion: binaural beats. Clin Neurophysiol.
+              </a>
+            </cite>
+            <span class="contrib">Potenciales corticales a ilusión binaural (incl. 3 y 6 Hz).</span>
+          </li>
+          <li>
+            <cite>
+              <a href="https://doi.org/10.1016/j.clinph.2004.09.014" target="_blank" rel="noreferrer">
+                Schwarz D. W. F. &amp; Taylor P. (2005). Human auditory steady state responses to binaural and monaural beats. Clin Neurophysiol.
+              </a>
+            </cite>
+            <span class="contrib">ASSR a beats; binaural 40 Hz más débil que beats acústicos.</span>
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Alcance v1 y límites</h2>
+        <p><strong>Incluido:</strong> reproducción local, catálogo de protocolos, validación
+          LIVE, medidores, presets con ficha, guardar configuraciones en el navegador,
+          restaurar estado inicial.</p>
+      </section>
+
+      <section>
+        <h2>Cómo arrancar</h2>
+        <div class="panel">
+          <pre style="margin: 0; font-family: var(--mono); font-size: 0.88rem; color: #a8e6d4; overflow-x: auto;"><code>npm install
+npm run dev</code></pre>
+        </div>
+        <ul>
+          <li>Abre la URL de Vite (p. ej. <code>http://localhost:5173</code>).</li>
+          <li>En modo <strong>binaural</strong>: auriculares obligatorios (preferible cable).</li>
+          <li>Volumen moderado. No usar al conducir si el estímulo te adormece.</li>
+        </ul>
+      </section>
+
+      <div class="panel panel--danger">
+        <strong>Aviso:</strong> NeuroAudio Lab es una herramienta educativa/experimental de
+        generación de audio. No sustituye consejo médico ni psicológico. Si tienes
+        epilepsia, tinnitus severo, implantes cocleares o sensibilidad auditiva, consulta
+        a un profesional antes de usar estímulos repetitivos.
+      </div>
+
+      <footer class="lab-footer-doc" aria-label="Pie del lab">
+        <ul class="lab-footer-doc__stack" aria-label="Tecnologías utilizadas">
+          <li class="lab-footer-doc__tech">
+            <span class="lab-footer-doc__tech-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="3.8" stroke="currentColor" stroke-width="1.2"/><ellipse cx="12" cy="12" rx="10" ry="3.8" stroke="currentColor" stroke-width="1.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="3.8" stroke="currentColor" stroke-width="1.2" transform="rotate(120 12 12)"/></svg>
+            </span>
+            <span class="lab-footer-doc__tech-name lab-footer-doc__text-neo">React</span>
+          </li>
+          <li class="lab-footer-doc__tech">
+            <span class="lab-footer-doc__tech-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.2"/><path d="M8.5 10.5v5.2c0 1.1.75 1.6 1.85 1.6.65 0 1.15-.12 1.55-.35v-1.45c-.35.18-.72.28-1.15.28-.45 0-.65-.22-.65-.62v-4.68H8.5Z" fill="currentColor"/><path d="M13.2 15.9c.55.42 1.25.65 2.05.65 1.05 0 1.65-.52 1.65-1.25 0-.75-.45-1.05-1.55-1.35-1.05-.28-1.55-.55-1.55-1.05 0-.48.42-.82 1.05-.82.55 0 1.05.15 1.45.42l.65-1.25c-.55-.32-1.18-.48-1.95-.48-1.45 0-2.35.75-2.35 1.85 0 .88.55 1.28 1.65 1.58 1.05.28 1.45.55 1.45 1.08 0 .52-.48.85-1.2.85-.72 0-1.35-.25-1.85-.68l-.75 1.2Z" fill="currentColor"/></svg>
+            </span>
+            <span class="lab-footer-doc__tech-name lab-footer-doc__text-neo">TypeScript</span>
+          </li>
+          <li class="lab-footer-doc__tech">
+            <span class="lab-footer-doc__tech-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="m12 3 4 12.5 3.5 1.5L12 21l4.5-4 3.5-1.5L12 3Z" fill="currentColor" fill-opacity="0.22"/></svg>
+            </span>
+            <span class="lab-footer-doc__tech-name lab-footer-doc__text-neo">Vite</span>
+          </li>
+          <li class="lab-footer-doc__tech">
+            <span class="lab-footer-doc__tech-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12c1.5-2.5 3-3.5 4.5-3.5S11.5 10 13 12s3 3.5 4.5 3.5S20.5 14.5 22 12" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><circle cx="6" cy="8" r="2" stroke="currentColor" stroke-width="1.2"/><path d="M8 8h3.5l2 2.5V15H8V8Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="lab-footer-doc__tech-name lab-footer-doc__text-neo">Web Audio</span>
+          </li>
+        </ul>
+        <div class="lab-footer-doc__credit">
+          <p class="lab-footer-doc__byline lab-footer-doc__text-neo">Creado por <strong>BenderLab5</strong></p>
+          <p class="lab-footer-doc__meta lab-footer-doc__text-neo">2026 · Open Source</p>
+        </div>
+      </footer>
+
+    </div>
+  </body>
+</html>

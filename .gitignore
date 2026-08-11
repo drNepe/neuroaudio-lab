@@ -8,3 +8,4 @@ dist-ssr
 *.tsbuildinfo
 .vite
 .cursor
+.commitmsg.tmp
